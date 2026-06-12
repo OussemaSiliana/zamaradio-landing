@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Zama — Radios of the Mediterranean</title>
+<meta name="description" content="Zama lets you listen to the radios of the Mediterranean, simply and beautifully. Coming soon on iOS and Android." />
+<meta property="og:title" content="Zama — Radios of the Mediterranean" />
+<meta property="og:description" content="Listen to the radios of the Mediterranean. Coming soon on iOS & Android." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#0A0E1A" />
+<link rel="icon" type="image/png" href="favicon.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Tajawal:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0A0E1A; --bg2:#131826; --bg3:#1A2235;
+    --primary:#FF3D54; --premium:#4FD1C5; --accent:#FFB547;
+    --text:#F8FAFC; --muted:#94A3B8;
+    --radius-card:16px; --radius-btn:12px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:var(--bg); color:var(--text);
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  /* Fond : soleil levant (halo chaud en haut) + mer (bleu/turquoise en bas) */
+  .bg{position:fixed;inset:0;z-index:-1;background:var(--bg)}
+  .bg::before{ /* soleil levant */
+    content:"";position:absolute;top:-26vh;left:50%;transform:translateX(-50%);
+    width:120vw;height:80vh;
+    background:radial-gradient(closest-side, rgba(255,181,71,.30), rgba(255,61,84,.16) 42%, rgba(10,14,26,0) 72%);
+    filter:blur(6px);
+  }
+  .bg::after{ /* mer */
+    content:"";position:absolute;bottom:-30vh;left:50%;transform:translateX(-50%);
+    width:140vw;height:75vh;
+    background:radial-gradient(closest-side, rgba(79,209,197,.16), rgba(19,24,38,0) 70%);
+  }
+  .wrap{min-height:100%;display:flex;flex-direction:column;max-width:980px;margin:0 auto;padding:28px 22px 40px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
+  .brand img{width:28px;height:28px;border-radius:8px;box-shadow:0 0 18px rgba(255,61,84,.35)}
+  .nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:18px}
+  .nav a:hover{color:var(--text)}
+
+  main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8vh 0 6vh}
+  .kicker{
+    display:inline-flex;align-items:center;gap:7px;color:var(--premium);
+    font-size:13px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:22px
+  }
+  .kicker .spark{font-size:14px}
+  h1{
+    font-size:clamp(64px,16vw,150px);font-weight:800;line-height:.92;letter-spacing:-2px;
+    background:linear-gradient(180deg,#fff, #ffd9df 60%, var(--primary));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 60px rgba(255,61,84,.25);
+  }
+  .tagline{margin-top:18px;font-size:clamp(17px,3.2vw,24px);color:var(--muted);font-weight:500}
+  .tagline .ar{font-family:Tajawal,sans-serif;display:block;margin-top:6px;font-size:.92em;opacity:.8;direction:rtl}
+
+  .cta{margin-top:40px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:9px;padding:13px 18px;border-radius:var(--radius-btn);
+    background:var(--bg3);border:1px solid rgba(148,163,184,.16);color:var(--text);
+    font-size:14px;font-weight:600;text-decoration:none
+  }
+  .badge small{display:block;font-size:10px;font-weight:500;color:var(--muted);letter-spacing:.4px}
+  .badge .ico{font-size:20px;line-height:1}
+  .soon{color:var(--muted);font-size:13px;margin-top:18px;letter-spacing:.3px}
+
+  .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:64px;width:100%}
+  .card{background:linear-gradient(180deg,var(--bg2),var(--bg2));border:1px solid rgba(148,163,184,.10);border-radius:var(--radius-card);padding:20px;text-align:left}
+  .card .t{font-weight:600;margin-bottom:6px;font-size:15px}
+  .card .d{color:var(--muted);font-size:13px;line-height:1.5}
+  .card .em{color:var(--premium)}
+  @media(max-width:640px){.feat{grid-template-columns:1fr}}
+
+  footer{margin-top:auto;padding-top:46px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;color:var(--muted);font-size:13px}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--text)}
+</style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="wrap">
+    <header>
+      <div class="brand">Zama</div>
+      <nav class="nav">
+        <a href="mailto:contact@zamaradio.com">Contact</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </header>
+
+    <main>
+      <span class="kicker"><span class="spark">✦</span> Zama AI</span>
+      <h1>Zama</h1>
+      <div class="tagline">
+        Radios of the Mediterranean
+        <span class="ar">إذاعات المتوسط</span>
+      </div>
+
+      <div class="cta">
+        <span class="badge"><span class="ico"></span><span>App Store<small>Coming soon</small></span></span>
+        <span class="badge"><span class="ico">▶</span><span>Google Play<small>Coming soon</small></span></span>
+      </div>
+      <div class="soon">Launching on iOS &amp; Android — <a href="mailto:contact@zamaradio.com" style="color:var(--premium);text-decoration:none">get notified</a>.</div>
+
+      <section class="feat">
+        <div class="card"><div class="t">One tap, you're live</div><div class="d">The stations of the Mediterranean — Tunisia, the Maghreb, the Levant, Turkey, Greece, Italy — in a clean, fast app.</div></div>
+        <div class="card"><div class="t">Know the song <span class="em">✦</span></div><div class="d">Album artwork and what's playing now, surfaced as you listen. A music companion that helps you <span class="em">feel</span> the music.</div></div>
+        <div class="card"><div class="t">Made for the diaspora</div><div class="d">Six languages, right-to-left Arabic, region-aware. Your radios, wherever you are.</div></div>
+      </section>
+    </main>
+
+    <footer>
+      <div>© 2026 Zama · <a href="mailto:contact@zamaradio.com">contact@zamaradio.com</a></div>
+      <div><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></div>
+    </footer>
+  </div>
+</body>
+</html>
